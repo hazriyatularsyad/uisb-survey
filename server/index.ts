@@ -45,13 +45,17 @@ app.use('/api/admin', adminRouter);
 app.use('/api', surveyRouter);
 
 const distDir = path.resolve(process.cwd(), 'dist');
-if (fs.existsSync(distDir)) {
+if (!process.env.VERCEL && fs.existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('/{*splat}', (_req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
   });
 }
 
-app.listen(port, () => {
-  console.log(`UISB Survey Server running on http://localhost:${port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`UISB Survey Server running on http://localhost:${port}`);
+  });
+}
+
+export default app;

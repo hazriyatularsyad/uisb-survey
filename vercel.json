@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "DATABASE_URL_UNPOOLED=${DATABASE_URL_UNPOOLED:-postgresql://dummy:dummy@localhost:5432/dummy} npx prisma generate && npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/index.ts": { "includeFiles": "{server,prisma,node_modules/.prisma,node_modules/@prisma}/**" } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.ts" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
